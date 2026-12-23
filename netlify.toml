@@ -40,3 +40,8 @@
   from = "/work/tallgrass-landscape"
   to = "/work/tallgrass-landscape.html"
   status = 200
+
+[[redirects]]
+  from = "/work/ventline"
+  to = "/work/ventline.html"
+  status = 200
