@@ -62,3 +62,8 @@ cover-ventline.jpg
   Desktop viewport of the VentLine v0.3 demo at https://ventline-demo.vercel.app
   Local WebP: cover-ventline.webp (1280px wide)
   Use: VentLine work-grid cover and case-study banner
+
+ventline-hero.jpg
+  Crop of the laundry-room photo from the same VentLine desktop screenshot
+  Local WebP: ventline-hero.webp (1280px wide)
+  Use: VentLine case-study hero background
