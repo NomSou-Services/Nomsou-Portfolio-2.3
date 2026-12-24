@@ -1202,8 +1202,8 @@ a:not(.btn):not(.brand):not(.nav__link):not(.work-card):not(.next-project):not(.
   .nav.is-open { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
   .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
   .nav__link {
+    display: block;
     padding-block: 1rem;
-    border-bottom: 1px solid var(--line);
     font-size: var(--step-small);
   }
   .nav__cta { margin-top: 1.25rem; justify-content: center; }
