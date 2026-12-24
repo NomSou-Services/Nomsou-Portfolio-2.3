@@ -1166,6 +1166,132 @@ a:not(.btn):not(.brand):not(.nav__link):not(.work-card):not(.next-project):not(.
 .page-center { min-height: 100vh; display: grid; place-items: center; text-align: center; }
 .u-measure-short { max-width: 14ch; }
 
+/* 9c. PROJECT PALETTES =====================================================
+   Showcase work keeps each project's own colors. NomSou chrome — header,
+   footer, page ground, CTAs, links, and focus rings — stays on the
+   Modern & Bold tokens in :root. Case-study <main> and homepage work
+   cards remap the shared aliases locally so they do not inherit
+   #111827 / #FF6B35 / #B43A11 / #F8FAFC. */
+
+body.project-fieldnote main {
+  --navy:          #3a3129;
+  --navy-deep:     #3a3129;
+  --navy-panel:    #4a4036;
+  --navy-soft:     #5c5348;
+  --navy-rgb:      58, 49, 41;
+  --gold:          #d98b5f;
+  --copper:        #d98b5f;
+  --copper-bright: #e09a72;
+  --copper-active: #c97a4e;
+  --copper-ink:    #976142;
+  --slate-ink:     #976142;
+  --copper-rgb:    217, 139, 95;
+  --mist:          #E9EDDE;
+  --mist-soft:     #c9c4b4;
+  --mist-rgb:      233, 237, 222;
+  --white:         #E9EDDE;
+}
+
+body.project-tallgrass main {
+  --navy:          #2b3529;
+  --navy-deep:     #2b3529;
+  --navy-panel:    #3a4636;
+  --navy-soft:     #4d5a48;
+  --navy-rgb:      43, 53, 41;
+  --gold:          #8fa96b;
+  --copper:        #8fa96b;
+  --copper-bright: #a3bb82;
+  --copper-active: #7a9458;
+  --copper-ink:    #64764a;
+  --slate-ink:     #64764a;
+  --copper-rgb:    143, 169, 107;
+  --mist:          #E9EDDE;
+  --mist-soft:     #c5cbb8;
+  --mist-rgb:      233, 237, 222;
+  --white:         #E9EDDE;
+}
+
+body.project-ventline main {
+  --navy:          #12304D;
+  --navy-deep:     #12304D;
+  --navy-panel:    #17324D;
+  --navy-soft:     #2a4a68;
+  --navy-rgb:      18, 48, 77;
+  --gold:          #F08A5A;
+  --copper:        #F08A5A;
+  --copper-bright: #F4A07A;
+  --copper-active: #E07A4A;
+  --copper-ink:    #C2410C;
+  --slate-ink:     #1F5F99;
+  --copper-rgb:    240, 138, 90;
+  --mist:          #F4F8FB;
+  --mist-soft:     #C9D9E8;
+  --mist-rgb:      244, 248, 251;
+  --white:         #F4F8FB;
+}
+
+/* NomSou CTAs and text links on case-study pages keep Modern & Bold. */
+body.project-fieldnote main .btn,
+body.project-tallgrass main .btn,
+body.project-ventline main .btn,
+body.project-fieldnote main .link,
+body.project-tallgrass main .link,
+body.project-ventline main .link {
+  --navy-deep:     #111827;
+  --gold:          #FF6B35;
+  --copper:        #FF6B35;
+  --copper-bright: #FF824F;
+  --copper-active: #F25524;
+  --copper-ink:    #B43A11;
+  --slate:         #334155;
+  --slate-ink:     #B43A11;
+  --mist:          #F8FAFC;
+  --white:         #F8FAFC;
+}
+
+/* Global focus rings stay charcoal on light and off-white on dark. */
+body.project-fieldnote main :focus-visible,
+body.project-tallgrass main :focus-visible,
+body.project-ventline main :focus-visible {
+  outline-color: #111827;
+}
+body.project-fieldnote .case-hero :focus-visible,
+body.project-tallgrass .case-hero :focus-visible,
+body.project-ventline .case-hero :focus-visible,
+body.project-fieldnote main .section--dark :focus-visible,
+body.project-tallgrass main .section--dark :focus-visible,
+body.project-ventline main .section--dark :focus-visible,
+body.project-fieldnote main .section--navy :focus-visible,
+body.project-tallgrass main .section--navy :focus-visible,
+body.project-ventline main .section--navy :focus-visible,
+body.project-fieldnote main .next-project :focus-visible,
+body.project-tallgrass main .next-project :focus-visible,
+body.project-ventline main .next-project :focus-visible {
+  outline-color: #F8FAFC;
+}
+
+/* Homepage work cards use each project's accent, not NomSou orange. */
+.work-card--fieldnote {
+  --copper:    #d98b5f;
+  --slate-ink: #976142;
+  --navy-rgb:  58, 49, 41;
+}
+.work-card--tallgrass {
+  --copper:    #8fa96b;
+  --slate-ink: #64764a;
+  --navy-rgb:  43, 53, 41;
+}
+.work-card--maple {
+  --copper:    #cca43b;
+  --slate-ink: #846a26;
+  --navy-rgb:  36, 47, 64;
+}
+.work-card--ventline {
+  --copper:    #F08A5A;
+  --slate-ink: #1F5F99;
+  --navy-rgb:  18, 48, 77;
+}
+
 /* 10. RESPONSIVE =========================================================== */
 
 @media (max-width: 900px) {
