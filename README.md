@@ -28,7 +28,7 @@ assets/
   cover-*.svg               Project cover artwork
   figure-*.svg              In-page project visuals
   fonts/                    Archivo + IBM Plex Mono (woff2)
-  logo-mark.svg             The N mark
+  nomsou-wordmark-*.svg     Option 3 compact NomSou. wordmarks
   favicon.svg               Browser tab icon
 supabase/
   schema.sql                Run this once in Supabase to create the tables
@@ -150,18 +150,17 @@ values at the top under `:root`. Every screen updates.
 
 | Token | Value | Where it shows |
 | --- | --- | --- |
-| `--navy-deep` / `--charcoal` | `#3D3B30` | Hero, footer, body and heading ink |
-| `--navy` | `#4D5061` | Buttons, panels, quote band |
-| `--gold` | `#E7E247` | Accents on dark backgrounds |
-| `--gold-ink` | `#615F1E` | Gold used as *text* on light backgrounds |
-| `--blue` | `#5C80BC` | Link underlines, focus rings on light |
-| `--blue-ink` | `#4A6696` | Link text on light backgrounds |
-| `--mist` / `--paper` | `#E9EDDE` | Light section background; body text on dark |
+| `--navy-deep` / `--brand-charcoal` | `#111827` | Dark bands, body and heading ink |
+| `--gold` / `--copper` | `#FF6B35` | Primary CTAs, dark-surface accents |
+| `--copper-ink` | `#B43A11` | Links and labels on light backgrounds |
+| `--copper-bright` | `#FF824F` | Primary CTA hover |
+| `--copper-active` | `#F25524` | Primary CTA pressed |
+| `--mist` / `--paper` | `#F8FAFC` | Light section background; body text on dark |
 
-`--gold-ink` exists because the brand gold only reaches 1.15:1 contrast on a
-light background — too low to read. The darker gold hits 5.6:1 and looks like
-the same color at label size. `--blue-ink` is the same pattern for the medium
-blue (3.3:1 as-is; 4.9:1 darkened).
+`--copper-ink` exists because signature orange is 2.71:1 on off-white — too low
+to read as text. Deep orange hits 5.65:1. Primary buttons use orange fill,
+charcoal text, and a charcoal border on light backgrounds. Never put white
+text on orange, and never put `#FF6B35` text on `#F8FAFC`.
 
 **Add another case study.**
 

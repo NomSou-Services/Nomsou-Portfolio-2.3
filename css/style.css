@@ -19,44 +19,46 @@
 /* 1. DESIGN TOKENS ========================================================= */
 
 :root {
-  /* Brand palette — charcoal, slate, gold, blue, off-white.
-     Applied on a 60 / 30 / 10 split:
-       60%  --paper                      the off-white page ground
-       30%  --navy / --mist / --slate    dark panels, borders, secondary text
-       10%  --gold / --copper            calls to action, rules, highlights
-     --copper is an alias for --gold so existing component names stay stable. */
-  --navy:   #3D3B30;      /* charcoal — the dominant dark */
-  --slate:  #4D5061;      /* slate — structural mid tone */
-  --mist:   #E9EDDE;      /* off-white — light text on dark, page ground */
-  --paper:  #E9EDDE;      /* off-white — the page ground */
-  --gold:   #E7E247;      /* lime gold — the whole of the 10% */
-  --copper: var(--gold);  /* alias: gold fills the old copper token */
-  --blue:   #5C80BC;      /* brand blue — links and focus on light */
-  --white:  #ffffff;
+  /* Modern & Bold v1.0 — charcoal, signature orange, off-white.
+     ~90% of surfaces stay charcoal / off-white. Orange is reserved for
+     primary CTAs, small marks, and highlights on dark bands.
+     --copper / --gold remain aliases so existing component names stay stable. */
+  --brand-charcoal: #111827;
+  --brand-orange:   #FF6B35;
+  --brand-off-white:#F8FAFC;
+  --brand-orange-deep:   #B43A11; /* links and labels on light — 5.65:1 */
+  --brand-orange-hover:  #FF824F;
+  --brand-orange-active: #F25524;
 
-  /* Shades derived from the palette (kept in one place on purpose) */
-  --navy-deep:      #3D3B30; /* charcoal — hero and footer ground */
-  --navy-panel:     #4A483C;  /* a lifted charcoal for panels on the deep ground */
-  --navy-soft:      #5C6070;  /* hairlines and borders on dark backgrounds */
-  --copper-bright:  #EDE975;  /* hover state for gold fills */
-  --copper-ink:     #615F1E;  /* gold dark enough to read as TEXT on light
-                                 (5.6:1 on --paper — plain gold is 1.15:1) */
-  --slate-ink:      #4A6696;  /* blue dark enough to read as TEXT on light
-                                 (4.9:1 on --paper — plain blue is 3.3:1) */
-  --ink-soft:       #6B6B5F;  /* secondary body text on light */
-  --mist-soft:      #BEC0B2;  /* secondary body text on dark (7.6:1 on charcoal) */
+  --navy:   #111827;
+  --slate:  #334155;      /* secondary ink on light */
+  --mist:   #F8FAFC;
+  --paper:  #F8FAFC;
+  --gold:   #FF6B35;
+  --copper: var(--gold);
+  --blue:   #111827;      /* focus on light surfaces */
+  --white:  #F8FAFC;
 
-  /* Channel triplets, so every alpha variant derives from the palette above
-     instead of drifting into a stale literal. Use rgba(var(--navy-rgb), .5). */
-  --navy-rgb:      61, 59, 48;
-  --mist-rgb:      233, 237, 222;
-  --copper-rgb:    231, 226, 71;
-  --mist-soft-rgb: 190, 192, 178;
+  --navy-deep:      #111827;
+  --navy-panel:     #1A2234;  /* lifted charcoal panel */
+  --navy-soft:      #2B3548;  /* hairlines on dark */
+  --copper-bright:  #FF824F;
+  --copper-active:  #F25524;
+  --copper-ink:     #B43A11;  /* orange-as-text on light; never #FF6B35 on #F8FAFC */
+  --slate-ink:      #B43A11;
+  --ink-soft:       #475569;
+  --mist-soft:      #CBD5E1;
+  --line:           #CBD5E1;
+  --line-strong:    #E2E8F0;
 
-  /* State colours, deliberately outside the brand five so that a status
-     message never reads as an accent. Both sit on the dark form panel. */
-  --state-success:  #8fb08a;  /* 6.8:1 on --navy */
-  --state-error:    #f08a80;  /* 6.7:1 on --navy */
+  --navy-rgb:      17, 24, 39;
+  --mist-rgb:      248, 250, 252;
+  --copper-rgb:    255, 107, 53;
+  --mist-soft-rgb: 203, 213, 225;
+
+  /* State colours stay outside the brand trio so status never reads as accent. */
+  --state-success:  #8fb08a;
+  --state-error:    #f08a80;
 
   /* Typography */
   --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -120,6 +122,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 ::selection { background: var(--copper); color: var(--navy-deep); }
 
+a:not(.btn):not(.brand):not(.nav__link):not(.work-card):not(.next-project):not(.skip-link) {
+  text-decoration-thickness: 1px;
+}
+
 /* Several components below set display:flex or display:grid, which would
    otherwise override the browser's own rule for the hidden attribute.
    This keeps hidden meaning hidden. */
@@ -127,19 +133,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Visible keyboard focus everywhere — accessibility baseline */
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--navy-deep);
   outline-offset: 3px;
   border-radius: 2px;
 }
-/* Gold is the readable focus ring on dark panels (blue is only 2.8:1 there) */
 .section--dark :focus-visible,
 .section--navy :focus-visible,
-.hero :focus-visible,
 .case-hero :focus-visible,
-.site-header :focus-visible,
 .site-footer :focus-visible,
 .next-project :focus-visible {
-  outline-color: var(--copper);
+  outline-color: var(--mist);
 }
 
 /* Screen-reader-only text (used for the skip link and form hints) */
@@ -159,6 +162,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   z-index: 200;
   background: var(--copper);
   color: var(--navy-deep);
+  border: 1.5px solid var(--navy-deep);
   padding: 0.75rem 1.25rem;
   font-family: var(--font-mono);
   font-size: var(--step-micro);
@@ -185,10 +189,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .section--dark h1,
 .section--dark h2,
-.section--dark h3 { color: var(--white); }
+.section--dark h3 { color: var(--mist); }
 
-.section--navy { background: var(--navy-panel); color: var(--mist); }
-.section--navy h2, .section--navy h3 { color: var(--white); }
+.section--navy { background: var(--navy-deep); color: var(--mist); }
+.section--navy h2, .section--navy h3 { color: var(--mist); }
 
 /* A thin rule with the section number, used above every section heading */
 .section-head {
@@ -226,7 +230,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* On dark panels the brighter brand gold is the readable one */
 .section--dark .label,
 .section--navy .label,
-.hero .label,
 .case-hero .label,
 .next-project .label,
 .site-footer .label { color: var(--copper); }
@@ -245,25 +248,33 @@ ul { margin: 0; padding: 0; list-style: none; }
   align-items: center;
   gap: 0.65rem;
   padding: 0.95rem 1.6rem;
-  border: 1px solid var(--navy-panel);
-  background: var(--navy-panel);
-  color: var(--white);
+  border: 1.5px solid var(--navy-deep);
+  background: var(--copper);
+  color: var(--navy-deep);
   font-family: var(--font-mono);
   font-size: var(--step-micro);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
+  border-radius: 6px;
   transition: background var(--speed) var(--ease),
               color var(--speed) var(--ease),
               border-color var(--speed) var(--ease),
               transform var(--speed) var(--ease);
 }
 .btn:hover {
-  background: var(--copper);
-  border-color: var(--copper);
+  background: var(--copper-bright);
+  border-color: var(--navy-deep);
   color: var(--navy-deep);
   transform: translateY(-2px);
+}
+.btn:active {
+  background: var(--copper-active);
+  border-color: var(--navy-deep);
+  color: var(--navy-deep);
+  transform: none;
 }
 .btn__arrow { transition: transform var(--speed) var(--ease); }
 .btn:hover .btn__arrow { transform: translateX(4px); }
@@ -271,19 +282,53 @@ ul { margin: 0; padding: 0; list-style: none; }
 .btn--ghost {
   background: transparent;
   color: var(--navy-deep);
-  border-color: rgba(var(--navy-rgb), 0.45);
+  border-color: var(--navy-deep);
 }
-.hero .btn--ghost,
 .case-hero .btn--ghost,
 .section--dark .btn--ghost,
 .section--navy .btn--ghost {
-  color: var(--white);
-  border-color: rgba(var(--mist-rgb), 0.55);
+  color: var(--mist);
+  border-color: var(--mist);
 }
-.btn--ghost:hover { background: var(--white); color: var(--navy-deep); border-color: var(--white); }
+.btn--ghost:hover,
+.btn--ghost:active {
+  background: var(--navy-deep);
+  color: var(--mist);
+  border-color: var(--navy-deep);
+}
+.case-hero .btn--ghost:hover,
+.case-hero .btn--ghost:active,
+.section--dark .btn--ghost:hover,
+.section--dark .btn--ghost:active,
+.section--navy .btn--ghost:hover,
+.section--navy .btn--ghost:active {
+  background: var(--mist);
+  color: var(--navy-deep);
+  border-color: var(--mist);
+}
 
-.btn--gold { background: var(--copper); border-color: var(--copper); color: var(--navy-deep); }
-.btn--gold:hover { background: var(--copper-bright); border-color: var(--copper-bright); }
+.btn--gold {
+  background: var(--copper);
+  border-color: var(--navy-deep);
+  color: var(--navy-deep);
+}
+.btn--gold:hover { background: var(--copper-bright); border-color: var(--navy-deep); color: var(--navy-deep); }
+.btn--gold:active { background: var(--copper-active); border-color: var(--navy-deep); color: var(--navy-deep); }
+.section--dark .btn--gold,
+.section--navy .btn--gold,
+.case-hero .btn--gold {
+  border-color: var(--copper);
+}
+.section--dark .btn--gold:hover,
+.section--navy .btn--gold:hover,
+.case-hero .btn--gold:hover {
+  border-color: var(--copper-bright);
+}
+.section--dark .btn--gold:active,
+.section--navy .btn--gold:active,
+.case-hero .btn--gold:active {
+  border-color: var(--copper-active);
+}
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 
@@ -316,13 +361,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(var(--navy-rgb), 0.92);
+  background: rgba(var(--mist-rgb), 0.94);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--line-strong);
   transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease);
 }
 /* JavaScript adds .is-scrolled once the page moves down */
-.site-header.is-scrolled { border-bottom-color: var(--navy-soft); }
+.site-header.is-scrolled { border-bottom-color: var(--line); }
 
 .site-header__inner {
   display: flex;
@@ -335,18 +380,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  color: var(--white);
+  color: var(--navy-deep);
+  text-decoration: none;
 }
-.brand__mark { width: 30px; height: 30px; flex: none; }
-.brand__name {
-  font-family: var(--font-mono);
-  font-size: var(--step-micro);
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+.brand__wordmark {
+  display: block;
+  height: 28px;
+  width: auto;
+  max-width: 158px;
 }
-.brand__name span { color: var(--copper); }
+.site-footer .brand__wordmark { height: 28px; }
 
 .nav { display: flex; align-items: center; gap: 2rem; }
 
@@ -358,11 +401,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: var(--step-micro);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--mist);
+  color: var(--navy-deep);
   padding-block: 0.4rem;
+  text-decoration: none;
   transition: color var(--speed) var(--ease);
 }
-.nav__link:hover, .nav__link[aria-current="page"] { color: var(--copper); }
+.nav__link:hover, .nav__link[aria-current="page"] { color: var(--copper-ink); }
 
 .nav__cta { padding: 0.7rem 1.15rem; }
 
@@ -373,9 +417,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   align-items: center;
   justify-content: center;
   background: none;
-  border: 1px solid var(--navy-soft);
-  color: var(--white);
+  border: 1.5px solid var(--navy-deep);
+  color: var(--navy-deep);
   cursor: pointer;
+  border-radius: 6px;
 }
 .nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after {
   display: block;
@@ -395,26 +440,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* --- Hero --- */
 .hero {
   position: relative;
-  background: var(--navy-deep);
-  color: var(--mist);
-  padding-block: clamp(5rem, 12vw, 9rem) clamp(4rem, 9vw, 7rem);
+  background: var(--paper);
+  color: var(--navy-deep);
+  padding-block: clamp(4rem, 9vw, 6.5rem) clamp(3.5rem, 8vw, 5.5rem);
   overflow: hidden;
 }
 
-/* Faint gold grid behind the hero (used when there is no photo/video) */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(var(--copper-rgb), 0.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(var(--copper-rgb), 0.11) 1px, transparent 1px);
-  background-size: 84px 84px;
-  mask-image: radial-gradient(ellipse 80% 70% at 70% 20%, #000 20%, transparent 75%);
-  pointer-events: none;
-}
+/* Homepage hero is a light typographic band in the approved mockup. */
+.hero__media,
+.hero::before { display: none; }
 
-/* Full-bleed photo or muted looping video, with a charcoal veil for type */
 .hero__media {
   position: absolute;
   inset: 0;
@@ -447,15 +482,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .hero__title {
   font-size: var(--step-display);
-  color: var(--white);
+  color: var(--navy-deep);
   margin-block: 1.75rem 1.5rem;
-  max-width: 17ch;
+  max-width: 22ch;
 }
-.hero__title em { font-style: normal; color: var(--copper); }
+.hero__title em { font-style: normal; color: var(--navy-deep); }
 
 .hero__lede {
   font-size: var(--step-body-lg);
-  color: var(--mist-soft);
+  color: var(--slate);
   max-width: 54ch;
   margin-bottom: 2.25rem;
 }
@@ -467,12 +502,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   gap: 1.5rem;
   margin-top: clamp(3rem, 6vw, 4.5rem);
   padding-top: 2rem;
-  border-top: 1px solid var(--navy-soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2rem;
 }
 .hero__stat-value {
   font-size: var(--step-h3);
   font-weight: 600;
-  color: var(--white);
+  color: var(--navy-deep);
   letter-spacing: -0.02em;
 }
 .hero__stat-label {
@@ -480,7 +517,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: var(--step-micro);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--mist-soft);
+  color: var(--ink-soft);
   margin-top: 0.35rem;
 }
 
@@ -537,7 +574,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-family: var(--font-mono);
   font-size: var(--step-micro);
   letter-spacing: 0.14em;
-  color: var(--copper-bright);
+  color: var(--copper);
   background: rgba(var(--navy-rgb), 0.92);
   padding: 0.35rem 0.6rem;
 }
@@ -599,7 +636,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   letter-spacing: 0.18em;
   color: var(--copper);
 }
-.tier__name { font-size: var(--step-h3); color: var(--white); }
+.tier__name { font-size: var(--step-h3); color: var(--mist); }
 .tier__desc { color: var(--mist-soft); font-size: var(--step-small); margin: 0; }
 
 .tier__list { display: grid; gap: 0.6rem; margin-top: auto; padding-top: 1rem; }
@@ -635,24 +672,28 @@ ul { margin: 0; padding: 0; list-style: none; }
 .process__text { font-size: var(--step-small); color: var(--ink-soft); margin: 0; }
 
 /* --- Pull quote --- */
-.quote { text-align: center; }
+.quote {
+  text-align: left;
+  border-left: 5px solid var(--copper);
+  padding-left: clamp(1.25rem, 3vw, 2rem);
+}
 .quote__text {
   font-size: clamp(1.5rem, 3.2vw, 2.5rem);
   line-height: 1.25;
   letter-spacing: -0.03em;
   font-weight: 500;
-  color: var(--white);
-  max-width: 22ch;
-  margin-inline: auto;
+  color: var(--navy-deep);
+  max-width: 28ch;
+  margin-inline: 0;
 }
-.quote__text b { color: var(--copper); font-weight: 500; }
+.quote__text b { color: var(--navy-deep); font-weight: 500; }
 .quote__attr {
   margin-top: 2rem;
   font-family: var(--font-mono);
   font-size: var(--step-micro);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--mist-soft);
+  color: var(--ink-soft);
 }
 
 /* --- Contact --- */
@@ -671,8 +712,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   text-transform: uppercase;
   color: var(--copper);
 }
-.contact-detail__value { font-size: var(--step-body-lg); color: var(--white); }
-.contact-detail__value a:hover { color: var(--copper); }
+.contact-detail__value { font-size: var(--step-body-lg); color: var(--mist); }
+.contact-detail__value a {
+  color: var(--copper);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.contact-detail__value a:hover { color: var(--copper-bright); }
 
 /* Forms */
 .form { display: grid; gap: 1.25rem; }
@@ -698,7 +744,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   line-height: 1.4;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--navy-soft);
-  color: var(--white);
+  color: var(--mist);
   font-family: var(--font-sans);
   font-size: var(--step-body);
   transition: border-color var(--speed) var(--ease), background var(--speed) var(--ease);
@@ -716,12 +762,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   appearance: none;
   cursor: pointer;
   padding-right: 2.75rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23b8737f' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23F8FAFC' stroke-width='1.6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   background-size: 12px 8px;
 }
-.field select option { background: var(--navy-deep); color: var(--white); }
+.field select option { background: var(--navy-deep); color: var(--mist); }
 
 /* Inline validation message under a field */
 .field__error {
@@ -781,7 +827,7 @@ ul { margin: 0; padding: 0; list-style: none; }
       rgba(var(--navy-rgb), 0.55) 100%);
 }
 .case-hero > .container { position: relative; z-index: 1; }
-.case-hero__title { font-size: var(--step-h1); color: var(--white); margin-block: 1.5rem 1.25rem; max-width: 18ch; }
+.case-hero__title { font-size: var(--step-h1); color: var(--mist); margin-block: 1.5rem 1.25rem; max-width: 18ch; }
 .case-hero__lede { font-size: var(--step-body-lg); color: var(--mist-soft); max-width: 56ch; }
 
 /* Project fact table under the case study hero */
@@ -934,7 +980,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .section--dark .bullet-list li,
 .section--navy .bullet-list li { color: var(--mist-soft); }
 .section--dark .bullet-list b,
-.section--navy .bullet-list b { color: var(--white); }
+.section--navy .bullet-list b { color: var(--mist); }
 .bullet-list b { color: var(--navy-deep); font-weight: 600; }
 
 /* Outcome metrics */
@@ -1029,12 +1075,18 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: var(--step-micro);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--white);
+  color: var(--mist);
   margin-bottom: 1.1rem;
 }
 
 .footer__list { display: grid; gap: 0.7rem; }
-.footer__list a { font-size: var(--step-small); transition: color var(--speed) var(--ease); }
+.footer__list a {
+  font-size: var(--step-small);
+  color: var(--mist-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  transition: color var(--speed) var(--ease);
+}
 .footer__list a:hover { color: var(--copper); }
 
 .footer-bottom {
@@ -1108,7 +1160,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Next-project link */
 .next-project__title { display: block; margin-top: 0.75rem; }
-.link--gold          { color: var(--copper); }
+.link--gold          { color: var(--copper); text-decoration: underline; text-underline-offset: 0.18em; }
 
 /* The 404 page centres its single block in the window */
 .page-center { min-height: 100vh; display: grid; place-items: center; text-align: center; }
@@ -1134,8 +1186,8 @@ ul { margin: 0; padding: 0; list-style: none; }
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: var(--navy-deep);
-    border-bottom: 1px solid var(--navy-soft);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
     padding: 1.25rem var(--gutter) 2rem;
     transform: translateY(-12px);
     opacity: 0;
@@ -1151,7 +1203,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
   .nav__link {
     padding-block: 1rem;
-    border-bottom: 1px solid var(--navy-soft);
+    border-bottom: 1px solid var(--line);
     font-size: var(--step-small);
   }
   .nav__cta { margin-top: 1.25rem; justify-content: center; }

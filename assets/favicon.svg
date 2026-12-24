@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-<rect width="48" height="48" fill="#242F40"/>
-<path d="M13 35 V13 L35 35 V13" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="square"/>
-<path d="M13 35 L35 13" stroke="#CCA43B" stroke-width="2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96.00" height="96.00" viewBox="0 0 96.00 96.00" role="img" aria-label="NomSou"><title>NomSou</title><rect width="96" height="96" rx="20" fill="#111827"/><g transform="translate(16.104,72.000) scale(1.0000)"><path d="M0.0 0.0V-48.00000000000001H13.241250887784092L32.98908913352273 -12.446107066761366H33.13454367897728V-48.00000000000001H42.79275568181819V0.0H30.206054687500007L9.784272904829546 -36.334503728693186H9.638818359375001V0.0Z" fill="#F8FAFC"/><rect x="48.79" y="-15.00" width="15.00" height="15.00" fill="#FF6B35"/></g></svg>
