@@ -515,6 +515,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   object-fit: cover;
   transition: transform 0.8s var(--ease);
 }
+/* The VentLine cover is a 16:10 screenshot. Keep the left edge so the
+   headline is not cut off, and keep the top so the index badge sits on
+   the white header instead of the eyebrow line. */
+.work-card--ventline .work-card__media img { object-position: left top; }
 .work-card__media::after {
   content: "";
   position: absolute;

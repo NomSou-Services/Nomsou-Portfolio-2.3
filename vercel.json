@@ -4,7 +4,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/work/fieldnote-provisions", "destination": "/work/fieldnote-provisions.html" },
-    { "source": "/work/tallgrass-landscape", "destination": "/work/tallgrass-landscape.html" }
+    { "source": "/work/tallgrass-landscape", "destination": "/work/tallgrass-landscape.html" },
+    { "source": "/work/ventline", "destination": "/work/ventline.html" }
   ],
   "headers": [
     {

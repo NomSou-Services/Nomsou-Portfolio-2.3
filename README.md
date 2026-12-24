@@ -16,6 +16,7 @@ work/
   ridgeline-property.html   Case study 02 — property management
   fieldnote-provisions.html Case study 03 — local retail
   tallgrass-landscape.html  Case study 04 — home services
+  ventline.html             Case study 05 — dryer vent demo
 css/
   style.css                 All styling. Section 1 holds every color and size.
   fonts.css                 The two typefaces, served from this site
@@ -93,8 +94,8 @@ and point it at an email service or a Netlify function.
 
 The repo is ready to deploy as-is: `vercel.json` sets the security and cache
 headers. Case-study links keep the `.html` so the folder still opens off the
-desktop, and a rewrite also serves `/work/fieldnote-provisions` and
-`/work/tallgrass-landscape` without the extension. `cleanUrls` stays off:
+desktop, and a rewrite also serves `/work/fieldnote-provisions`,
+`/work/tallgrass-landscape`, and `/work/ventline` without the extension. `cleanUrls` stays off:
 with it on, Vercel redirects `*.html` to the extensionless path, and those
 paths 404'd for the case studies. There is no build step — Vercel serves the folder.
 
@@ -109,7 +110,7 @@ their own preview URL.
 
 One detail worth knowing: the public case-study addresses in `sitemap.xml`
 and the `canonical` tags have no `.html`
-(`/work/fieldnote-provisions`, `/work/tallgrass-landscape`). The links inside
+(`/work/fieldnote-provisions`, `/work/tallgrass-landscape`, `/work/ventline`). The links inside
 the pages still say `.html` so the folder also works when you open
 `index.html` straight off your desktop. The rewrites in `vercel.json` and
 `netlify.toml` serve the same HTML at the extensionless address, with status
@@ -162,7 +163,7 @@ light background — too low to read. The darker gold hits 5.6:1 and looks like
 the same color at label size. `--blue-ink` is the same pattern for the medium
 blue (3.3:1 as-is; 4.9:1 darkened).
 
-**Add a fifth case study.**
+**Add another case study.**
 
 1. Copy any file in `work/` and rename it.
 2. Edit the text. The page structure is commented section by section.

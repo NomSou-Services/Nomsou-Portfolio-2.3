@@ -56,3 +56,14 @@ cover-maple-and-main-coffee.jpg
   https://cdn.pixabay.com/photo/2017/08/07/07/06/coffeehouse-2600877_1280.jpg
   https://pixabay.com/photos/coffeehouse-bar-shop-cafe-espresso-2600877/
   Pixabay 2600877 — Maple & Main work-grid cover (StockSnap)
+
+SCREENSHOT
+cover-ventline.jpg
+  Desktop viewport of the VentLine v0.3 demo at https://ventline-demo.vercel.app
+  Local WebP: cover-ventline.webp (1280px wide)
+  Use: VentLine work-grid cover and case-study banner
+
+ventline-hero.jpg
+  Crop of the laundry-room photo from the same VentLine desktop screenshot
+  Local WebP: ventline-hero.webp (1280px wide)
+  Use: VentLine case-study hero background
