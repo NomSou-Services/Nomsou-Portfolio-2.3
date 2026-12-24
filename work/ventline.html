@@ -34,6 +34,15 @@
   .chip-3 { background: #C2410C; }
   .chip-4 { background: #17324D; }
   .chip-5 { background: #F4F8FB; }
+  /* The demo screenshot is a light page. Darken the shared hero overlay
+     so the lede still meets WCAG AA on desktop and mobile. */
+  .case-hero__media::after {
+    background:
+      linear-gradient(105deg,
+        rgba(var(--navy-rgb), 0.96) 0%,
+        rgba(var(--navy-rgb), 0.92) 55%,
+        rgba(var(--navy-rgb), 0.86) 100%);
+  }
 </style>
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
