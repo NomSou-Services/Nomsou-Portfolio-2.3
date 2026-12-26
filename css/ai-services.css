@@ -18,7 +18,7 @@
 
 .ai-hero__title {
   font-size: clamp(2.5rem, 5vw, 4rem);
-  max-width: 16ch;
+  max-width: 14.1em;
   margin-block: 1.5rem 1.5rem;
   color: var(--brand-off-white);
 }
@@ -352,7 +352,7 @@
 .ai-inquiry h2 {
   font-size: var(--step-h2);
   margin-block: 1.25rem 1.25rem;
-  max-width: 14ch;
+  max-width: 16ch;
 }
 
 .ai-inquiry__lede {
@@ -458,6 +458,7 @@
 @media (max-width: 760px) {
   .ai-hero { padding-block: 3.5rem 4rem; }
   .ai-hero__title { max-width: none; }
+  .ai-inquiry h2 { max-width: none; }
   .ai-section { padding-block: 4rem; }
   .ai-plan-grid { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
   .ai-offer-grid { margin-top: 2rem; }
