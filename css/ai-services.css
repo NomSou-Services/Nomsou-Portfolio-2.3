@@ -257,7 +257,7 @@
   align-items: start;
 }
 
-.ai-steps { display: grid; }
+.ai-steps { display: grid; margin: 0; padding: 0; list-style: none; }
 
 .ai-step {
   display: grid;
