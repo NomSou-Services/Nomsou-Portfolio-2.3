@@ -35,18 +35,18 @@ Brand colors: charcoal `#111827`, orange `#FF6B35`, off-white `#F8FAFC`, deep or
 
 ## Logo animation
 
-When someone first lands in a visit, the header logo runs a short decode: each letter of “NomSou” flickers through code-like characters, then locks in from left to right. An orange terminal caret follows the letters and snaps into the orange square. The square then gives a soft orange glow, like an LED switching on, and the glow fades out. The real wordmark fades back in during that glow. The whole intro lasts about 2 seconds. It plays once per browser tab visit, then stays still if they click to another page. The footer logo does not animate.
+Each time a page loads or is refreshed, the header logo runs a short decode: each letter of “NomSou” flickers through code-like characters, then locks in from left to right. An orange terminal caret follows the letters and snaps into the orange square. The square then gives a soft orange glow, like an LED switching on, and the glow fades out. The real wordmark fades back in during that glow. The whole intro lasts about 2 seconds. The footer logo does not animate.
 
 **Where it lives**
 
 - Overlay letters and caret: a `brand__decode` block in the header of each HTML page, next to the wordmark.
 - Look and timing of the overlay and the orange glow: `css/style.css`, in the header section (search for `logo intro` and `brand__glow`).
-- Once-per-visit switch: a short script in the `<head>` of each HTML page (search for `nomsouLogoIntro`).
-- The scramble itself: `js/main.js`, section 8.
+- Start switch: a short script in the `<head>` of each HTML page (search for `logo-intro`). It runs on every load and refresh.
+- The scramble itself: `js/main.js`, section 8. If the browser restores a page from the back/forward cache, that section shows the finished logo instead of leaving the intro stuck.
 
 **How to turn it off**
 
-1. In every HTML page, delete the small `<script>` in the `<head>` that mentions `nomsouLogoIntro`. The logo will show immediately, with no animation.
+1. In every HTML page, delete the small `<script>` in the `<head>` that adds the `logo-intro` class. The logo will show immediately, with no animation.
 2. Optional: delete the `brand__decode` overlay from each header, the `logo intro` CSS block in `css/style.css`, and section 8 in `js/main.js`.
 
 If a visitor has “reduce motion” turned on in their device settings, the animation is already skipped and the logo appears at once.

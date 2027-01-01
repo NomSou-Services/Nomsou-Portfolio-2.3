@@ -13,20 +13,24 @@
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/archivo-latin-600-normal.woff2">
 <link rel="stylesheet" href="/css/fonts.css">
-<link rel="stylesheet" href="/css/style.css?v=20270103">
+<link rel="stylesheet" href="/css/style.css?v=20270104">
 <script>
-/* Play the header logo intro once per visit. If this never runs, the logo stays visible. */
+/* Play the header logo intro on each load. If this never runs, the logo stays visible. */
 (function () {
   try {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (sessionStorage.getItem("nomsouLogoIntro") === "played") return;
     document.documentElement.classList.add("logo-intro");
-    sessionStorage.setItem("nomsouLogoIntro", "played");
     window.setTimeout(function () {
       document.documentElement.classList.remove("logo-intro");
       document.documentElement.classList.remove("logo-intro-done");
       document.documentElement.classList.remove("logo-glow");
     }, 2800);
+    window.addEventListener("pageshow", function (event) {
+      if (!event.persisted) return;
+      document.documentElement.classList.remove("logo-intro");
+      document.documentElement.classList.remove("logo-intro-done");
+      document.documentElement.classList.remove("logo-glow");
+    });
   } catch (err) {}
 })();
 </script>
@@ -83,6 +87,6 @@
 
 <script src="/js/config.js"></script>
 <script src="/js/supabase-client.js"></script>
-<script src="/js/main.js?v=20270103"></script>
+<script src="/js/main.js?v=20270104"></script>
 </body>
 </html>

@@ -315,6 +315,18 @@
      only rewrites the aria-hidden overlay slots. The real wordmark stays in
      the page, and the home link keeps its aria-label, so assistive tech never
      hears the cycling glyphs. */
+  var clearLogoIntro = function () {
+    document.documentElement.classList.remove("logo-intro");
+    document.documentElement.classList.remove("logo-intro-done");
+    document.documentElement.classList.remove("logo-glow");
+  };
+
+  /* Back/forward cache can restore a page frozen mid-intro. Show the
+     finished wordmark instead of leaving the decode overlay stuck. */
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) clearLogoIntro();
+  });
+
   if (document.documentElement.classList.contains("logo-intro")) {
     var decodeRoot = document.querySelector(".site-header .brand__decode");
     var decodeSlots = decodeRoot ? decodeRoot.querySelectorAll(".brand__slot") : [];
@@ -322,10 +334,12 @@
     var finalWord = ["N", "o", "m", "S", "o", "u"];
     var scrambleGlyphs = "01/<>{}_#$";
     var introFinished = false;
+    var scrambleTimer = null;
 
     var finishLogoIntro = function () {
       if (introFinished) return;
       introFinished = true;
+      if (scrambleTimer) window.clearInterval(scrambleTimer);
       if (decodeCaret) {
         decodeRoot.appendChild(decodeCaret);
         decodeCaret.classList.add("is-dot");
@@ -333,17 +347,27 @@
       document.documentElement.classList.add("logo-intro-done");
       document.documentElement.classList.add("logo-glow");
       window.setTimeout(function () {
-        document.documentElement.classList.remove("logo-intro");
-        document.documentElement.classList.remove("logo-intro-done");
-        document.documentElement.classList.remove("logo-glow");
+        clearLogoIntro();
       }, 780);
     };
+
+    window.addEventListener("pageshow", function (event) {
+      if (!event.persisted) return;
+      introFinished = true;
+      if (scrambleTimer) window.clearInterval(scrambleTimer);
+      Array.prototype.forEach.call(decodeSlots, function (slot, index) {
+        slot.textContent = finalWord[index];
+        slot.classList.remove("is-locking");
+      });
+      clearLogoIntro();
+    });
 
     if (decodeSlots.length === finalWord.length) {
       var startedAt = Date.now();
       var lockEvery = 140;
       var firstLockAt = 220;
-      var scrambleTimer = window.setInterval(function () {
+      scrambleTimer = window.setInterval(function () {
+        if (introFinished) return;
         var elapsed = Date.now() - startedAt;
         var lockedCount = 0;
 
@@ -378,6 +402,7 @@
       }, 42);
 
       window.setTimeout(function () {
+        if (introFinished) return;
         window.clearInterval(scrambleTimer);
         Array.prototype.forEach.call(decodeSlots, function (slot, index) {
           slot.textContent = finalWord[index];

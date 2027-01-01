@@ -187,5 +187,7 @@ mobile, with zero violations, and the HTML validates. Also handled:
 - The mobile menu is fully hidden from keyboard and screen readers when closed.
 - Scroll animations are skipped entirely for visitors who have "reduce motion"
   turned on, and the `<noscript>` block shows all content if JavaScript fails.
+- The header logo intro plays on each page load and refresh. It is skipped when
+  "reduce motion" is on, and the finished logo still shows if JavaScript fails.
 - The contact form reports errors in text next to the field, not by color alone.
 - No horizontal scrolling at 360px through 1440px.

@@ -395,8 +395,8 @@ a:not(.btn):not(.brand):not(.nav__link):not(.work-card):not(.next-project):not(.
 /* Header logo intro. The real SVG wordmark stays in the layout box the
    whole time, so the header never changes width. A decode overlay sits on
    top of that box only while JavaScript has added .logo-intro on <html>.
-   Without that class (JS off, reduced motion, or a later page in the same
-   visit) the overlay stays hidden and the wordmark is shown immediately.
+   Without that class (JS off or reduced motion) the overlay stays hidden
+   and the wordmark is shown immediately.
    The overlay is aria-hidden; the home link keeps its aria-label. */
 .site-header .brand {
   position: relative;
