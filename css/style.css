@@ -388,8 +388,47 @@ a:not(.btn):not(.brand):not(.nav__link):not(.work-card):not(.next-project):not(.
   height: 28px;
   width: auto;
   max-width: 158px;
+  overflow: visible;
 }
 .site-footer .brand__wordmark { height: 28px; }
+
+/* Header logo intro. Letters and the orange square stay in their final
+   layout box the whole time; only transform and opacity move. The intro
+   runs only when JavaScript adds .logo-intro on <html>. Without that class
+   (JS off, reduced motion, or a later page in the same visit) the wordmark
+   is shown immediately. */
+.site-header .brand__glyph,
+.site-header .brand__dot {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.site-header .brand__glyph:nth-child(1) { --i: 0; }
+.site-header .brand__glyph:nth-child(2) { --i: 1; }
+.site-header .brand__glyph:nth-child(3) { --i: 2; }
+.site-header .brand__glyph:nth-child(4) { --i: 3; }
+.site-header .brand__glyph:nth-child(5) { --i: 4; }
+.site-header .brand__glyph:nth-child(6) { --i: 5; }
+
+html.logo-intro .site-header .brand__glyph {
+  opacity: 0;
+  transform: translateY(7px);
+  animation: brand-glyph-in 0.42s var(--ease) forwards;
+  animation-delay: calc(var(--i) * 0.05s);
+}
+html.logo-intro .site-header .brand__dot {
+  opacity: 0;
+  transform: translateY(-11px) scale(0.72);
+  animation: brand-dot-in 0.52s cubic-bezier(0.22, 1.15, 0.36, 1) 0.46s forwards;
+}
+
+@keyframes brand-glyph-in {
+  to { opacity: 1; transform: none; }
+}
+@keyframes brand-dot-in {
+  0%   { opacity: 0; transform: translateY(-11px) scale(0.72); }
+  62%  { opacity: 1; transform: translateY(1px) scale(1.08, 0.88); }
+  100% { opacity: 1; transform: none; }
+}
 
 .nav { display: flex; align-items: center; gap: 2rem; }
 
@@ -1135,6 +1174,12 @@ a:not(.btn):not(.brand):not(.nav__link):not(.work-card):not(.next-project):not(.
   .reveal { opacity: 1; transform: none; }
   .hero__media video { display: none; }
   .hero__media { background-image: url("../assets/media/hero-fallback.webp"); }
+  html.logo-intro .site-header .brand__glyph,
+  html.logo-intro .site-header .brand__dot {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 /* 9b. SMALL UTILITY CLASSES ================================================

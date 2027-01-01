@@ -9,6 +9,7 @@
      5. Contact form (validation + Supabase submit)
      6. Hero video + before/after sliders
      7. Case study view counter
+     8. Header logo intro cleanup
    Each part checks that the elements it needs exist first, so the same file
    can be loaded on every page.
    ========================================================================== */
@@ -306,5 +307,25 @@
         // No counter is better than a broken counter — leave it hidden.
         counterEl.hidden = true;
       });
+  }
+
+  /* 8. HEADER LOGO INTRO ---------------------------------------------------- */
+
+  /* The head script may add .logo-intro before first paint. After the orange
+     square lands, drop the class so later style recalculation cannot restart
+     the motion. The wordmark is already in its final place either way. */
+  if (document.documentElement.classList.contains("logo-intro")) {
+    var finishLogoIntro = function () {
+      document.documentElement.classList.remove("logo-intro");
+    };
+    var headerBrand = document.querySelector(".site-header .brand");
+    if (headerBrand) {
+      headerBrand.addEventListener("animationend", function (event) {
+        if (event.target && event.target.classList && event.target.classList.contains("brand__dot")) {
+          finishLogoIntro();
+        }
+      });
+    }
+    window.setTimeout(finishLogoIntro, 1400);
   }
 })();
