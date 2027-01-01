@@ -1,0 +1,58 @@
+# Code map — NomSou Services site
+
+This is a plain website: HTML pages, one stylesheet, a little JavaScript.
+You do not need to install anything. Open `index.html` in a browser, or use
+the live site at https://www.nomsouservices.com.
+
+## Pages (the words visitors read)
+
+| File | What it is |
+| --- | --- |
+| `index.html` | Homepage: hero, work, services, process, studio, contact |
+| `ai-services.html` | AI services page |
+| `work/fieldnote-provisions.html` | Case study |
+| `work/tallgrass-landscape.html` | Case study |
+| `work/ventline.html` | Case study |
+| `404.html` | “Page not found” |
+
+To change wording, open the matching HTML file and edit the text between the tags.
+
+## Colors and fonts
+
+- Colors, type sizes, and spacing live at the top of `css/style.css` under **Design tokens**. Change a value there and it updates across the site.
+- Extra layout for the AI page is in `css/ai-services.css`.
+- Font files are in `assets/fonts/`. `css/fonts.css` tells the browser to use them.
+
+Brand colors: charcoal `#111827`, orange `#FF6B35`, off-white `#F8FAFC`, deep orange `#B43A11`. Never put white text on `#FF6B35`, and never put `#FF6B35` text on `#F8FAFC`. Use `#B43A11` when orange needs to be readable as text on a light background.
+
+## Photos, logo, and other files
+
+- Logo wordmarks: `assets/nomsou-wordmark-light.svg` (dark letters, used in the footer) and `assets/nomsou-wordmark-dark.svg` (light letters, footer on dark).
+- The **header** logo is the same drawing, copied into each HTML page. Search for `brand__wordmark` in the HTML.
+- Photos and video: `assets/media/`
+- Project artwork: `assets/cover-*.svg` and `assets/figure-*.svg`
+- Browser tab icon: `favicon.ico` and `assets/favicon.svg`
+
+## Logo animation
+
+When someone first lands in a visit, the header logo runs a short decode: each letter of “NomSou” flickers through code-like characters, then locks in from left to right. An orange terminal caret follows the letters and snaps into the orange square. The square then gives a soft orange glow, like an LED switching on, and the glow fades out. The real wordmark fades back in during that glow. The whole intro lasts about 2 seconds. It plays once per browser tab visit, then stays still if they click to another page. The footer logo does not animate.
+
+**Where it lives**
+
+- Overlay letters and caret: a `brand__decode` block in the header of each HTML page, next to the wordmark.
+- Look and timing of the overlay and the orange glow: `css/style.css`, in the header section (search for `logo intro` and `brand__glow`).
+- Once-per-visit switch: a short script in the `<head>` of each HTML page (search for `nomsouLogoIntro`).
+- The scramble itself: `js/main.js`, section 8.
+
+**How to turn it off**
+
+1. In every HTML page, delete the small `<script>` in the `<head>` that mentions `nomsouLogoIntro`. The logo will show immediately, with no animation.
+2. Optional: delete the `brand__decode` overlay from each header, the `logo intro` CSS block in `css/style.css`, and section 8 in `js/main.js`.
+
+If a visitor has “reduce motion” turned on in their device settings, the animation is already skipped and the logo appears at once.
+
+## Other files you might touch
+
+- `js/config.js` — contact form keys
+- `js/main.js` — menu, scroll fades, form, logo decode intro
+- `README.md` — how to run and deploy the site
