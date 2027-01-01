@@ -398,7 +398,10 @@ a:not(.btn):not(.brand):not(.nav__link):not(.work-card):not(.next-project):not(.
    Without that class (JS off, reduced motion, or a later page in the same
    visit) the overlay stays hidden and the wordmark is shown immediately.
    The overlay is aria-hidden; the home link keeps its aria-label. */
-.site-header .brand { position: relative; }
+.site-header .brand {
+  position: relative;
+  overflow: visible;
+}
 
 .brand__decode {
   display: none;
@@ -450,6 +453,42 @@ html.logo-intro.logo-intro-done .site-header .brand__wordmark {
 html.logo-intro.logo-intro-done .site-header .brand__decode {
   opacity: 0;
   transition: opacity 0.22s var(--ease);
+}
+
+/* Soft LED bloom on the orange square. The halo is absolutely placed over
+   the wordmark's period, so it never changes the header layout. It runs
+   only while .logo-glow is on <html>, then fades out completely. */
+.site-header .brand__glow {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+}
+.site-header .brand__glow::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--copper-rgb), 0.9) 0%,
+    rgba(var(--copper-rgb), 0.38) 38%,
+    rgba(var(--copper-rgb), 0) 72%
+  );
+  opacity: 0;
+  transform: scale(0.35);
+}
+html.logo-glow .site-header .brand__glow { display: block; }
+html.logo-glow .site-header .brand__glow::before {
+  animation: brand-dot-glow 0.75s var(--ease) forwards;
+}
+@keyframes brand-dot-glow {
+  0%   { opacity: 0; transform: scale(0.35); }
+  32%  { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1.65); }
 }
 
 @keyframes brand-caret-blink {
@@ -1207,6 +1246,7 @@ html.logo-intro.logo-intro-done .site-header .brand__decode {
   .hero__media { background-image: url("../assets/media/hero-fallback.webp"); }
   html.logo-intro .site-header .brand__wordmark { opacity: 1; }
   html.logo-intro .site-header .brand__decode { display: none; }
+  html.logo-glow .site-header .brand__glow { display: none; }
 }
 
 /* 9b. SMALL UTILITY CLASSES ================================================

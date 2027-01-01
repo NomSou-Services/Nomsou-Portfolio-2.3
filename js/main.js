@@ -326,11 +326,17 @@
     var finishLogoIntro = function () {
       if (introFinished) return;
       introFinished = true;
+      if (decodeCaret) {
+        decodeRoot.appendChild(decodeCaret);
+        decodeCaret.classList.add("is-dot");
+      }
       document.documentElement.classList.add("logo-intro-done");
+      document.documentElement.classList.add("logo-glow");
       window.setTimeout(function () {
         document.documentElement.classList.remove("logo-intro");
         document.documentElement.classList.remove("logo-intro-done");
-      }, 240);
+        document.documentElement.classList.remove("logo-glow");
+      }, 780);
     };
 
     if (decodeSlots.length === finalWord.length) {
@@ -365,7 +371,7 @@
           }
         }
 
-        if (lockedCount >= finalWord.length && elapsed >= 1180) {
+        if (lockedCount >= finalWord.length && elapsed >= 1100) {
           window.clearInterval(scrambleTimer);
           finishLogoIntro();
         }
@@ -376,12 +382,8 @@
         Array.prototype.forEach.call(decodeSlots, function (slot, index) {
           slot.textContent = finalWord[index];
         });
-        if (decodeCaret) {
-          decodeRoot.appendChild(decodeCaret);
-          decodeCaret.classList.add("is-dot");
-        }
         finishLogoIntro();
-      }, 1500);
+      }, 1400);
     } else {
       finishLogoIntro();
     }

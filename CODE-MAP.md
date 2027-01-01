@@ -35,12 +35,12 @@ Brand colors: charcoal `#111827`, orange `#FF6B35`, off-white `#F8FAFC`, deep or
 
 ## Logo animation
 
-When someone first lands in a visit, the header logo runs a short decode: each letter of “NomSou” flickers through code-like characters, then locks in from left to right. An orange terminal caret follows the letters and snaps into the orange square. The real wordmark then fades back in. It lasts about 1.4 seconds. It plays once per browser tab visit, then stays still if they click to another page. The footer logo does not animate.
+When someone first lands in a visit, the header logo runs a short decode: each letter of “NomSou” flickers through code-like characters, then locks in from left to right. An orange terminal caret follows the letters and snaps into the orange square. The square then gives a soft orange glow, like an LED switching on, and the glow fades out. The real wordmark fades back in during that glow. The whole intro lasts about 2 seconds. It plays once per browser tab visit, then stays still if they click to another page. The footer logo does not animate.
 
 **Where it lives**
 
 - Overlay letters and caret: a `brand__decode` block in the header of each HTML page, next to the wordmark.
-- Look and timing of the overlay: `css/style.css`, in the header section (search for `logo intro`).
+- Look and timing of the overlay and the orange glow: `css/style.css`, in the header section (search for `logo intro` and `brand__glow`).
 - Once-per-visit switch: a short script in the `<head>` of each HTML page (search for `nomsouLogoIntro`).
 - The scramble itself: `js/main.js`, section 8.
 

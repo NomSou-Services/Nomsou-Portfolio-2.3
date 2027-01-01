@@ -28,7 +28,7 @@
 <meta name="theme-color" content="#F8FAFC">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/archivo-latin-600-normal.woff2">
 <link rel="stylesheet" href="../css/fonts.css">
-<link rel="stylesheet" href="../css/style.css?v=20270102">
+<link rel="stylesheet" href="../css/style.css?v=20270103">
 <script>
 /* Play the header logo intro once per visit. If this never runs, the logo stays visible. */
 (function () {
@@ -40,7 +40,8 @@
     window.setTimeout(function () {
       document.documentElement.classList.remove("logo-intro");
       document.documentElement.classList.remove("logo-intro-done");
-    }, 2200);
+      document.documentElement.classList.remove("logo-glow");
+    }, 2800);
   } catch (err) {}
 })();
 </script>
@@ -79,6 +80,7 @@
         <span class="brand__slot">u</span>
         <span class="brand__caret"></span>
       </span>
+      <span class="brand__glow" aria-hidden="true"></span>
     </a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu">
       <span class="nav-toggle__bars"></span>
@@ -375,6 +377,6 @@
 
 <script src="../js/config.js"></script>
 <script src="../js/supabase-client.js"></script>
-<script src="../js/main.js?v=20270102"></script>
+<script src="../js/main.js?v=20270103"></script>
 </body>
 </html>
