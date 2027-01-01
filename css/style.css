@@ -392,41 +392,72 @@ a:not(.btn):not(.brand):not(.nav__link):not(.work-card):not(.next-project):not(.
 }
 .site-footer .brand__wordmark { height: 28px; }
 
-/* Header logo intro. Letters and the orange square stay in their final
-   layout box the whole time; only transform and opacity move. The intro
-   runs only when JavaScript adds .logo-intro on <html>. Without that class
-   (JS off, reduced motion, or a later page in the same visit) the wordmark
-   is shown immediately. */
-.site-header .brand__glyph,
-.site-header .brand__dot {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-.site-header .brand__glyph:nth-child(1) { --i: 0; }
-.site-header .brand__glyph:nth-child(2) { --i: 1; }
-.site-header .brand__glyph:nth-child(3) { --i: 2; }
-.site-header .brand__glyph:nth-child(4) { --i: 3; }
-.site-header .brand__glyph:nth-child(5) { --i: 4; }
-.site-header .brand__glyph:nth-child(6) { --i: 5; }
+/* Header logo intro. The real SVG wordmark stays in the layout box the
+   whole time, so the header never changes width. A decode overlay sits on
+   top of that box only while JavaScript has added .logo-intro on <html>.
+   Without that class (JS off, reduced motion, or a later page in the same
+   visit) the overlay stays hidden and the wordmark is shown immediately.
+   The overlay is aria-hidden; the home link keeps its aria-label. */
+.site-header .brand { position: relative; }
 
-html.logo-intro .site-header .brand__glyph {
-  opacity: 0;
-  transform: translateY(7px);
-  animation: brand-glyph-in 0.42s var(--ease) forwards;
-  animation-delay: calc(var(--i) * 0.05s);
+.brand__decode {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 158px;
+  height: 28px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--brand-charcoal);
+  pointer-events: none;
 }
-html.logo-intro .site-header .brand__dot {
-  opacity: 0;
-  transform: translateY(-11px) scale(0.72);
-  animation: brand-dot-in 0.52s cubic-bezier(0.22, 1.15, 0.36, 1) 0.46s forwards;
+.brand__slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 28px;
+}
+.brand__caret {
+  flex: 0 0 8px;
+  width: 3px;
+  height: 16px;
+  margin-left: 3px;
+  background: var(--brand-orange);
+  animation: brand-caret-blink 0.64s steps(1) infinite;
+}
+.brand__caret.is-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 10px;
+  animation: none;
+}
+.brand__slot.is-locking {
+  animation: brand-slot-lock 0.12s linear;
 }
 
-@keyframes brand-glyph-in {
-  to { opacity: 1; transform: none; }
+html.logo-intro .site-header .brand__wordmark { opacity: 0; }
+html.logo-intro .site-header .brand__decode { display: flex; }
+html.logo-intro.logo-intro-done .site-header .brand__wordmark {
+  opacity: 1;
+  transition: opacity 0.22s var(--ease);
 }
-@keyframes brand-dot-in {
-  0%   { opacity: 0; transform: translateY(-11px) scale(0.72); }
-  62%  { opacity: 1; transform: translateY(1px) scale(1.08, 0.88); }
+html.logo-intro.logo-intro-done .site-header .brand__decode {
+  opacity: 0;
+  transition: opacity 0.22s var(--ease);
+}
+
+@keyframes brand-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes brand-slot-lock {
+  0% { opacity: 0.35; transform: translateX(1px); }
   100% { opacity: 1; transform: none; }
 }
 
@@ -1174,12 +1205,8 @@ html.logo-intro .site-header .brand__dot {
   .reveal { opacity: 1; transform: none; }
   .hero__media video { display: none; }
   .hero__media { background-image: url("../assets/media/hero-fallback.webp"); }
-  html.logo-intro .site-header .brand__glyph,
-  html.logo-intro .site-header .brand__dot {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
+  html.logo-intro .site-header .brand__wordmark { opacity: 1; }
+  html.logo-intro .site-header .brand__decode { display: none; }
 }
 
 /* 9b. SMALL UTILITY CLASSES ================================================

@@ -9,7 +9,7 @@
      5. Contact form (validation + Supabase submit)
      6. Hero video + before/after sliders
      7. Case study view counter
-     8. Header logo intro cleanup
+     8. Header logo decode intro
    Each part checks that the elements it needs exist first, so the same file
    can be loaded on every page.
    ========================================================================== */
@@ -309,23 +309,81 @@
       });
   }
 
-  /* 8. HEADER LOGO INTRO ---------------------------------------------------- */
+  /* 8. HEADER LOGO DECODE INTRO --------------------------------------------- */
 
-  /* The head script may add .logo-intro before first paint. After the orange
-     square lands, drop the class so later style recalculation cannot restart
-     the motion. The wordmark is already in its final place either way. */
+  /* The head script may add .logo-intro before first paint. This scramble
+     only rewrites the aria-hidden overlay slots. The real wordmark stays in
+     the page, and the home link keeps its aria-label, so assistive tech never
+     hears the cycling glyphs. */
   if (document.documentElement.classList.contains("logo-intro")) {
+    var decodeRoot = document.querySelector(".site-header .brand__decode");
+    var decodeSlots = decodeRoot ? decodeRoot.querySelectorAll(".brand__slot") : [];
+    var decodeCaret = decodeRoot ? decodeRoot.querySelector(".brand__caret") : null;
+    var finalWord = ["N", "o", "m", "S", "o", "u"];
+    var scrambleGlyphs = "01/<>{}_#$";
+    var introFinished = false;
+
     var finishLogoIntro = function () {
-      document.documentElement.classList.remove("logo-intro");
+      if (introFinished) return;
+      introFinished = true;
+      document.documentElement.classList.add("logo-intro-done");
+      window.setTimeout(function () {
+        document.documentElement.classList.remove("logo-intro");
+        document.documentElement.classList.remove("logo-intro-done");
+      }, 240);
     };
-    var headerBrand = document.querySelector(".site-header .brand");
-    if (headerBrand) {
-      headerBrand.addEventListener("animationend", function (event) {
-        if (event.target && event.target.classList && event.target.classList.contains("brand__dot")) {
+
+    if (decodeSlots.length === finalWord.length) {
+      var startedAt = Date.now();
+      var lockEvery = 140;
+      var firstLockAt = 220;
+      var scrambleTimer = window.setInterval(function () {
+        var elapsed = Date.now() - startedAt;
+        var lockedCount = 0;
+
+        Array.prototype.forEach.call(decodeSlots, function (slot, index) {
+          var lockAt = firstLockAt + index * lockEvery;
+          if (elapsed >= lockAt) {
+            if (slot.textContent !== finalWord[index]) {
+              slot.textContent = finalWord[index];
+              slot.classList.add("is-locking");
+            }
+            lockedCount += 1;
+          } else {
+            slot.textContent = scrambleGlyphs.charAt(
+              Math.floor(Math.random() * scrambleGlyphs.length)
+            );
+          }
+        });
+
+        if (decodeCaret) {
+          if (lockedCount >= finalWord.length) {
+            decodeRoot.appendChild(decodeCaret);
+            decodeCaret.classList.add("is-dot");
+          } else {
+            decodeRoot.insertBefore(decodeCaret, decodeSlots[lockedCount]);
+          }
+        }
+
+        if (lockedCount >= finalWord.length && elapsed >= 1180) {
+          window.clearInterval(scrambleTimer);
           finishLogoIntro();
         }
-      });
+      }, 42);
+
+      window.setTimeout(function () {
+        window.clearInterval(scrambleTimer);
+        Array.prototype.forEach.call(decodeSlots, function (slot, index) {
+          slot.textContent = finalWord[index];
+        });
+        if (decodeCaret) {
+          decodeRoot.appendChild(decodeCaret);
+          decodeCaret.classList.add("is-dot");
+        }
+        finishLogoIntro();
+      }, 1500);
+    } else {
+      finishLogoIntro();
     }
-    window.setTimeout(finishLogoIntro, 1400);
   }
 })();

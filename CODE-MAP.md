@@ -28,30 +28,31 @@ Brand colors: charcoal `#111827`, orange `#FF6B35`, off-white `#F8FAFC`, deep or
 ## Photos, logo, and other files
 
 - Logo wordmarks: `assets/nomsou-wordmark-light.svg` (dark letters, used in the footer) and `assets/nomsou-wordmark-dark.svg` (light letters, footer on dark).
-- The **header** logo is the same drawing, copied into each HTML page so the letters can animate. Search for `brand__wordmark` in the HTML.
+- The **header** logo is the same drawing, copied into each HTML page. Search for `brand__wordmark` in the HTML.
 - Photos and video: `assets/media/`
 - Project artwork: `assets/cover-*.svg` and `assets/figure-*.svg`
 - Browser tab icon: `favicon.ico` and `assets/favicon.svg`
 
 ## Logo animation
 
-When someone first lands in a visit, the header “NomSou.” letters rise in one after another, then the orange square drops into place with a small squash. It lasts about one second. It plays once per browser tab visit, then stays still if they click to another page.
+When someone first lands in a visit, the header logo runs a short decode: each letter of “NomSou” flickers through code-like characters, then locks in from left to right. An orange terminal caret follows the letters and snaps into the orange square. The real wordmark then fades back in. It lasts about 1.4 seconds. It plays once per browser tab visit, then stays still if they click to another page. The footer logo does not animate.
 
 **Where it lives**
 
-- Motion: `css/style.css`, in the header section, under the `.brand__wordmark` rules (search for `logo intro`).
+- Overlay letters and caret: a `brand__decode` block in the header of each HTML page, next to the wordmark.
+- Look and timing of the overlay: `css/style.css`, in the header section (search for `logo intro`).
 - Once-per-visit switch: a short script in the `<head>` of each HTML page (search for `nomsouLogoIntro`).
-- Cleanup after the motion: `js/main.js`, section 8.
+- The scramble itself: `js/main.js`, section 8.
 
 **How to turn it off**
 
 1. In every HTML page, delete the small `<script>` in the `<head>` that mentions `nomsouLogoIntro`. The logo will show immediately, with no animation.
-2. Optional: delete the `logo intro` CSS block in `css/style.css` and section 8 in `js/main.js`.
+2. Optional: delete the `brand__decode` overlay from each header, the `logo intro` CSS block in `css/style.css`, and section 8 in `js/main.js`.
 
 If a visitor has “reduce motion” turned on in their device settings, the animation is already skipped and the logo appears at once.
 
 ## Other files you might touch
 
 - `js/config.js` — contact form keys
-- `js/main.js` — menu, scroll fades, form, logo intro cleanup
+- `js/main.js` — menu, scroll fades, form, logo decode intro
 - `README.md` — how to run and deploy the site
