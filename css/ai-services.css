@@ -50,17 +50,16 @@
 .ai-track__kicker,
 .ai-offer__kicker,
 .ai-plan__index {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--step-micro);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   margin: 0;
 }
 
 .ai-track__kicker,
 .ai-offer__kicker { color: var(--brand-orange); }
 
-.ai-plan__index { color: var(--brand-orange-deep); letter-spacing: 0.14em; }
+.ai-plan__index { color: var(--brand-orange-deep); letter-spacing: 0.01em; }
 
 .ai-track__title {
   font-size: clamp(1.35rem, 2vw, 1.5rem);
@@ -74,7 +73,7 @@
 }
 
 .ai-track__price {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
   letter-spacing: 0.04em;
   color: var(--brand-off-white);
@@ -85,12 +84,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   margin-top: auto;
   padding-top: 0.5rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--step-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--brand-off-white);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -143,17 +142,17 @@
 
 .ai-plan__price {
   font-size: clamp(1.85rem, 2.2vw, 2.125rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
   line-height: 1;
   margin: 0;
 }
 
 .ai-plan__unit {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--step-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--ink-soft);
   margin: 0.4rem 0 0;
 }
@@ -164,7 +163,8 @@
   color: var(--brand-charcoal);
 }
 
-.ai-plan__monthly strong { font-weight: 600; }
+.ai-plan__monthly strong { font-family: var(--font-serif);
+  font-weight: 400; }
 
 .ai-plan__badge {
   position: absolute;
@@ -175,11 +175,10 @@
   border: 1px solid var(--brand-charcoal);
   border-radius: 4px;
   padding: 0.2rem 0.5rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
+  letter-spacing: 0.01em;
+  }
 
 .ai-care-note {
   margin-top: 1.75rem;
@@ -189,6 +188,9 @@
 }
 
 .ai-care-note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--brand-orange-deep);
   text-decoration: underline;
   text-underline-offset: 0.18em;
@@ -231,18 +233,18 @@
 
 .ai-offer__price {
   font-size: clamp(2rem, 3vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
   line-height: 1;
   color: var(--brand-off-white);
   margin: 0;
 }
 
 .ai-offer__unit {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--step-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--mist-soft);
   margin: 0.4rem 0 0;
 }
@@ -278,7 +280,7 @@
   background: var(--brand-charcoal);
   color: var(--brand-off-white);
   border-radius: 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.875rem;
 }
 
@@ -313,7 +315,7 @@
 
 .ai-notes__title {
   font-size: 1.25rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 }
 
 .ai-notes__list {
@@ -339,7 +341,8 @@
 
 .ai-notes__list strong {
   color: var(--brand-charcoal);
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-weight: 400;
 }
 
 .ai-inquiry {
@@ -365,16 +368,18 @@
 .ai-inquiry__meta { margin-top: 1.75rem; display: grid; gap: 1.1rem; }
 
 .ai-inquiry__label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--step-micro);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--brand-orange);
   margin: 0 0 0.25rem;
 }
 
 .ai-inquiry__value { margin: 0; color: var(--brand-off-white); }
 .ai-inquiry__value a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--brand-off-white);
   text-decoration: underline;
   text-underline-offset: 0.18em;
@@ -411,7 +416,7 @@
 
 .ai-email-card li::before {
   content: counter(email-step, decimal-leading-zero);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
   color: var(--brand-orange);
   padding-top: 0.15rem;
@@ -427,10 +432,12 @@
 }
 
 .ai-email-card__links a {
-  font-family: var(--font-mono);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-sans);
   font-size: var(--step-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--brand-off-white);
   text-decoration: underline;
   text-underline-offset: 0.2em;
