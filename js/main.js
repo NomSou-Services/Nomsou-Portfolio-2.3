@@ -168,7 +168,7 @@
       if (!values.email) errors.email = "Please add an email address.";
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) errors.email = "That email does not look right.";
       if (!values.message) errors.message = "Tell me a little about the project.";
-      else if (values.message.length < 20) errors.message = "A couple more sentences would help.";
+      else if (values.message.length < 20) errors.message = "Please write at least 20 characters.";
       return errors;
     };
 
@@ -187,7 +187,7 @@
       // Spam trap: if the hidden field is filled in, it was a bot.
       // Pretend it worked so the bot does not learn anything.
       if (form.elements.website && form.elements.website.value) {
-        showStatus("Thanks — your message is on its way.", "success");
+        showStatus("Thanks, your message is on its way.", "success");
         form.reset();
         return;
       }
@@ -213,7 +213,7 @@
       data.submitInquiry(values)
         .then(function () {
           form.reset();
-          showStatus("Thanks — your message landed. I reply within two business days.", "success");
+          showStatus("Thanks, I got your message. I'll reply within two business days.", "success");
         })
         .catch(function (error) {
           // The reason is for us, not for the visitor — a raw "Supabase is not
@@ -222,7 +222,7 @@
             console.error("Inquiry submission failed:", error);
           }
           showStatus(
-            "Something went wrong sending that. Email nomsouservices@gmail.com and I will pick it up.",
+            "Your message didn't send. Email nomsouservices@gmail.com and I'll reply.",
             "error"
           );
         })
@@ -245,10 +245,9 @@
   var heroVideo = document.querySelector(".hero__video");
   if (heroVideo) {
     var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var wideQuery = window.matchMedia("(min-width: 761px)");
 
     var syncHeroVideo = function () {
-      var allow = wideQuery.matches && !reduceQuery.matches;
+      var allow = !reduceQuery.matches;
       if (!allow) {
         heroVideo.pause();
         heroVideo.removeAttribute("autoplay");
@@ -268,7 +267,6 @@
     };
 
     syncHeroVideo();
-    if (wideQuery.addEventListener) wideQuery.addEventListener("change", syncHeroVideo);
     if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", syncHeroVideo);
   }
 

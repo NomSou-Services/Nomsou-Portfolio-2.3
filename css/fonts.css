@@ -1,39 +1,76 @@
 /* =============================================================================
-   fonts.css — the two typefaces, served from this site instead of Google.
+   fonts.css — Newsreader, Manrope, and IBM Plex Mono, served from this site.
    -----------------------------------------------------------------------------
    Self-hosting means: one less third-party request, faster first paint, no
    visitor data sent to another company, and the site still looks right if
    Google Fonts is blocked or down. The .woff2 files live in assets/fonts/.
    font-display: swap shows fallback text immediately rather than nothing.
+
+   Newsreader (SIL OFL) is for headings. Manrope (SIL OFL) is for body and UI.
+   IBM Plex Mono stays for the header logo decode intro only.
+   Size-adjusted fallbacks keep layout stable while the webfonts load.
    ========================================================================== */
 
 @font-face {
-  font-family: "Archivo";
+  font-family: "Newsreader Fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Nimbus Roman");
+  size-adjust: 108.66%;
+  ascent-override: 67.64%;
+  descent-override: 24.39%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic");
+  font-style: italic;
+  size-adjust: 106.12%;
+  ascent-override: 69.26%;
+  descent-override: 24.97%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"), local("Nimbus Sans");
+  size-adjust: 98.38%;
+  ascent-override: 108.35%;
+  descent-override: 30.49%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Newsreader";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/archivo-latin-400-normal.woff2") format("woff2");
+  src: url("../assets/fonts/newsreader-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Archivo";
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/newsreader-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("../assets/fonts/archivo-latin-500-normal.woff2") format("woff2");
+  src: url("../assets/fonts/manrope-latin-500-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Archivo";
+  font-family: "Manrope";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("../assets/fonts/archivo-latin-600-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../assets/fonts/archivo-latin-700-normal.woff2") format("woff2");
+  src: url("../assets/fonts/manrope-latin-600-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "IBM Plex Mono";
