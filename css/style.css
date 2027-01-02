@@ -61,7 +61,7 @@
   --state-success:  #8fb08a;
   --state-error:    #f08a80;
 
-  /* Typography — Newsreader headings, Manrope body/UI, mono only for logo decode */
+  /* Typography — Newsreader headings, Manrope body/UI, mono */
   --font-serif: "Newsreader", "Newsreader Fallback", "Times New Roman", Times, serif;
   --font-sans: "Manrope", "Manrope Fallback", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
@@ -406,52 +406,30 @@ a:not(.btn):not(.brand):not(.nav__link):not(.work-card):not(.next-project):not(.
   display: none;
   position: absolute;
   left: 0;
-  top: 0;
+  top: 50%;
   width: 158px;
   height: 28px;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--brand-charcoal);
+  transform: translateY(-50%);
   pointer-events: none;
 }
-.brand__slot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 22px;
-  width: 22px;
-  height: 28px;
+.brand__decode > .brand__slot,
+.brand__decode > .brand__caret {
+  display: none;
 }
-.brand__caret {
-  flex: 0 0 8px;
-  width: 3px;
-  height: 16px;
-  margin-left: 3px;
-  background: var(--brand-orange);
-  animation: brand-caret-blink 0.64s steps(1) infinite;
-}
-.brand__caret.is-dot {
-  width: 8px;
-  height: 8px;
-  margin-top: 10px;
-  animation: none;
-}
-.brand__slot.is-locking {
-  animation: brand-slot-lock 0.12s linear;
+.brand__decode-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-html.logo-intro .site-header .brand__wordmark { opacity: 0; }
-html.logo-intro .site-header .brand__decode { display: flex; }
+html.logo-intro.logo-intro-ready .site-header .brand__wordmark { opacity: 0; }
+html.logo-intro.logo-intro-ready .site-header .brand__decode { display: block; }
 html.logo-intro.logo-intro-done .site-header .brand__wordmark {
   opacity: 1;
-  transition: opacity 0.22s var(--ease);
 }
 html.logo-intro.logo-intro-done .site-header .brand__decode {
-  opacity: 0;
-  transition: opacity 0.22s var(--ease);
+  display: none;
 }
 
 /* Soft LED bloom on the orange square. The halo is absolutely placed over
@@ -460,10 +438,10 @@ html.logo-intro.logo-intro-done .site-header .brand__decode {
 .site-header .brand__glow {
   display: none;
   position: absolute;
-  right: 0;
-  bottom: 1px;
-  width: 7px;
-  height: 7px;
+  left: calc((158px - 28px * 5.6253) / 2 + 28px * 5.3818);
+  top: calc(50% - 14px + 28px * 0.7366);
+  width: calc(28px * 0.2434);
+  height: calc(28px * 0.2434);
   pointer-events: none;
 }
 .site-header .brand__glow::before {
@@ -478,25 +456,16 @@ html.logo-intro.logo-intro-done .site-header .brand__decode {
     rgba(var(--copper-rgb), 0) 72%
   );
   opacity: 0;
-  transform: scale(0.35);
+  transform: scale(0.65);
 }
 html.logo-glow .site-header .brand__glow { display: block; }
 html.logo-glow .site-header .brand__glow::before {
-  animation: brand-dot-glow 0.75s var(--ease) forwards;
+  animation: brand-dot-glow 1s ease-in-out forwards;
 }
 @keyframes brand-dot-glow {
-  0%   { opacity: 0; transform: scale(0.35); }
-  32%  { opacity: 1; transform: scale(1.2); }
+  0%   { opacity: 0; transform: scale(0.65); animation-timing-function: ease-in-out; }
+  50%  { opacity: 1; transform: scale(1.2); animation-timing-function: ease-in-out; }
   100% { opacity: 0; transform: scale(1.65); }
-}
-
-@keyframes brand-caret-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-@keyframes brand-slot-lock {
-  0% { opacity: 0.35; transform: translateX(1px); }
-  100% { opacity: 1; transform: none; }
 }
 
 .nav { display: flex; align-items: center; gap: 36px; }
@@ -1402,8 +1371,8 @@ html.logo-glow .site-header .brand__glow::before {
   .reveal { opacity: 1; transform: none; }
   .hero__media video { display: none; }
   .hero__media { background-image: url("../assets/media/hero-fallback.webp"); }
-  html.logo-intro .site-header .brand__wordmark { opacity: 1; }
-  html.logo-intro .site-header .brand__decode { display: none; }
+  html.logo-intro .site-header .brand__wordmark { opacity: 1 !important; }
+  html.logo-intro .site-header .brand__decode { display: none !important; }
   html.logo-glow .site-header .brand__glow { display: none; }
 }
 

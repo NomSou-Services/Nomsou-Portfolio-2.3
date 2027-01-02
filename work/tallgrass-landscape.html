@@ -31,7 +31,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-400-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/manrope-latin-400-normal.woff2">
 <link rel="stylesheet" href="../css/fonts.css?v=20270105">
-<link rel="stylesheet" href="../css/style.css?v=20270106">
+<link rel="stylesheet" href="../css/style.css?v=20270107">
 <script>
 /* Play the header logo intro on each load. If this never runs, the logo stays visible. */
 (function () {
@@ -41,12 +41,14 @@
     window.setTimeout(function () {
       document.documentElement.classList.remove("logo-intro");
       document.documentElement.classList.remove("logo-intro-done");
+      document.documentElement.classList.remove("logo-intro-ready");
       document.documentElement.classList.remove("logo-glow");
-    }, 2800);
+    }, 4500);
     window.addEventListener("pageshow", function (event) {
       if (!event.persisted) return;
       document.documentElement.classList.remove("logo-intro");
       document.documentElement.classList.remove("logo-intro-done");
+      document.documentElement.classList.remove("logo-intro-ready");
       document.documentElement.classList.remove("logo-glow");
     });
   } catch (err) {}
@@ -385,6 +387,6 @@
 
 <script src="../js/config.js"></script>
 <script src="../js/supabase-client.js"></script>
-<script src="../js/main.js?v=20270105"></script>
+<script src="../js/main.js?v=20270107"></script>
 </body>
 </html>
